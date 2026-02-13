@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knew you would say yes!</title>
+    <link rel="stylesheet" href="./yes_style.css">
+</head>
+<body>
+    <main class="container">
+        <header aria-hidden="true">
+            <h1 class="header_text">Knew you would say yes!</h1>
+        </header>
+
+        <article class="letter" aria-label="Personal letter">
+            <p class="body_text">Every moment with you feels warm and easy. Thank you for being such a beautiful part of my life. I choose you today and every day after this.</p>
+
+            <p class="closing">Love,<br><span class="signature">Devanshu &hearts;</span></p>
+        </article>
+
+        <audio id="bgAudio" loop class="audio-player" aria-label="Romantic music">
+            <source src="audio-editor-output.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="gif_container" aria-hidden="true">
+            <img src="img3.gif" alt="Romantic GIF">
+        </div>
+    </main>
+
+    <script>
+        // Handle background audio autoplay
+        window.addEventListener('load', function() {
+            const audio = document.getElementById('bgAudio');
+            if (audio) {
+                const playPromise = audio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log('Autoplay prevented. Attempting on user interaction...');
+                        document.addEventListener('click', function playOnClick() {
+                            audio.play();
+                            document.removeEventListener('click', playOnClick);
+                        }, { once: true });
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
